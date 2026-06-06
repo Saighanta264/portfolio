@@ -7,7 +7,7 @@ export const profile = {
   email: "hghanta2024@fau.edu",
   phone: "(561) 344-8794",
   linkedin: "https://www.linkedin.com/in/hem-ratna-sai-ghanta-83142a24b",
-  github: "https://github.com/",
+  github: "https://github.com/Saighanta264",
   about:
     "I am a Computer Science graduate student specializing in machine learning, deep learning, and generative AI. I enjoy taking models from raw data all the way to production — building reproducible training pipelines, fine-tuning transformers, and serving real-time inference behind monitored APIs. I care about data quality, rigorous evaluation, and shipping work that holds up in the real world.",
 };
@@ -48,7 +48,7 @@ export const projects: Project[] = [
       "Every run tracked in MLflow; best model auto-selected by CV AUC-ROC",
       "Data-quality gate (missing values, duplicates, class balance) before training",
     ],
-    repo: "https://github.com/",
+    repo: "https://github.com/Saighanta264/heart-disease-prediction",
     metric: "0.91 CV AUC-ROC",
   },
   {
@@ -63,7 +63,7 @@ export const projects: Project[] = [
       "Macro precision / recall / F1 evaluation on a held-out test split",
       "Flask API with /predict, /predict/batch, request logging & latency tracking",
     ],
-    repo: "https://github.com/",
+    repo: "https://github.com/Saighanta264/sentiment-analysis-engine",
     metric: "Real-time inference API",
   },
   {
@@ -78,7 +78,7 @@ export const projects: Project[] = [
       "Head-to-head accuracy, F1 & training-time comparison",
       "Transfer learning delivered a +0.22 accuracy gain over the custom CNN",
     ],
-    repo: "https://github.com/",
+    repo: "https://github.com/Saighanta264/image-classification-cnn",
     metric: "+22% accuracy via transfer learning",
   },
 ];
