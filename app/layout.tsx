@@ -1,29 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Mona_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const mona = Mona_Sans({ subsets: ["latin"], variable: "--font-mona" });
+const display = localFont({ src: "./fonts/RedHatDisplay.woff2", weight: "300 900", variable: "--display" });
+const text = localFont({ src: "./fonts/RedHatText.woff2", weight: "300 700", variable: "--text" });
+
+const title = "Hem Ratna Sai Ghanta, AI and machine learning engineer";
+const description =
+  "I build agents, and I test what they do when things go wrong. Projects, code and measured results.";
 
 export const metadata: Metadata = {
-  title: "Hem Ratna Sai Ghanta | AI / ML Engineer",
-  description:
-    "AI / ML engineer building LLM agents, retrieval systems and model-serving APIs. Projects, code and measured results.",
+  title,
+  description,
+  openGraph: { title, description, type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#14161a" },
-  ],
-};
+export const viewport: Viewport = { themeColor: "#0b1f2a" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={mona.variable} data-scroll-behavior="smooth">
+    <html lang="en" className={`${display.variable} ${text.variable}`} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );
