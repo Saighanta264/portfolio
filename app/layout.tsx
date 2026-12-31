@@ -1,21 +1,20 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Mona_Sans } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const mona = Mona_Sans({ subsets: ["latin"], variable: "--font-mona" });
 
 export const metadata: Metadata = {
-  title: "Hem Ratna Sai Ghanta — AI / ML Engineer",
+  title: "Hem Ratna Sai Ghanta | AI / ML Engineer",
   description:
-    "Portfolio of Hem Ratna Sai Ghanta, AI / Machine Learning engineer building end-to-end ML, deep learning, and NLP systems.",
+    "AI / ML engineer building LLM agents, retrieval systems and model-serving APIs. Projects, code and measured results.",
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#14161a" },
+  ],
 };
 
 export default function RootLayout({
@@ -24,11 +23,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={mona.variable} data-scroll-behavior="smooth">
+      <body>{children}</body>
     </html>
   );
 }
