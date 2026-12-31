@@ -63,14 +63,13 @@ export const projects: Project[] = [
     summary:
       "An AI agent that writes code. You describe a task in the browser, and it writes the files, runs them and fixes its own errors until the code works.",
     figure: {
-      kind: "run",
-      title: "What a run looks like (illustration)",
-      task: "Write a script that totals sales.csv by month",
-      lines: [
-        { did: "Writes totals.py", result: "Saved" },
-        { did: "Runs python totals.py", result: "Error: wrong date format", state: "bad" },
-        { did: "Edits totals.py", result: "Saved" },
-        { did: "Runs python totals.py", result: "Works", state: "good" },
+      kind: "steps",
+      title: "How it works",
+      steps: [
+        { name: "You ask", text: "Describe what you want built" },
+        { name: "It writes", text: "The agent creates the files" },
+        { name: "It tests", text: "It runs the code and fixes problems" },
+        { name: "You download", text: "Take the finished files" },
       ],
     },
     points: [
