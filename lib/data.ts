@@ -1,139 +1,249 @@
 export const profile = {
   name: "Hem Ratna Sai Ghanta",
-  title: "AI / Machine Learning Engineer",
+  title: "AI / ML engineer",
   tagline:
-    "MS Computer Science candidate building end-to-end ML, deep learning, and NLP systems — from data pipelines to deployed inference APIs.",
-  location: "Florida, USA",
-  email: "hghanta2024@fau.edu",
+    "I build AI agents and language model tools in Python, and I test how well they work.",
+  location: "Delray Beach, Florida",
+  email: "ratnasaisai3266@gmail.com",
   phone: "(561) 344-8794",
   linkedin: "https://www.linkedin.com/in/hem-ratna-sai-ghanta-83142a24b",
   github: "https://github.com/Saighanta264",
   about:
-    "I am a Computer Science graduate student specializing in machine learning, deep learning, and generative AI. I enjoy taking models from raw data all the way to production — building reproducible training pipelines, fine-tuning transformers, and serving real-time inference behind monitored APIs. I care about data quality, rigorous evaluation, and shipping work that holds up in the real world.",
+    "I finished my M.S. in Computer Science at Florida Atlantic University in May 2026. Most of my recent work is AI agents: one that writes code, one that handles personal finance, and a team of three that answers questions from documents.",
 };
+
+// Add roles here and an Experience section appears on the page automatically.
+export type Job = {
+  role: string;
+  company: string;
+  period: string;
+  points: string[];
+};
+
+export const experience: Job[] = [];
 
 export const education = [
   {
-    degree: "Master of Science — Computer Science",
+    degree: "Master of Science, Computer Science",
     school: "Florida Atlantic University",
-    period: "Expected May 2026",
+    period: "May 2026",
   },
   {
-    degree: "Bachelor of Engineering — Computer Science & Engineering",
+    degree: "Bachelor of Engineering, Computer Science & Engineering",
     school: "Vignan University, India",
     period: "",
   },
 ];
 
+const gh = "https://github.com/Saighanta264";
+
+export type Bar = { label: string; value: number; text: string; good?: boolean };
+
+export type Figure =
+  | { kind: "steps"; title: string; steps: { name: string; text: string }[]; loop?: string }
+  | { kind: "run"; title: string; task: string; lines: { did: string; result: string; state?: "bad" | "good" }[] }
+  | { kind: "bars"; title: string; max: number; bars: Bar[]; mark?: { value: number; label: string }; note?: string };
+
 export type Project = {
-  slug: string;
+  id: string;
   name: string;
-  blurb: string;
-  stack: string[];
-  highlights: string[];
-  repo: string;
-  metric?: string;
+  summary: string;
+  points: string[];
+  tools: string;
+  figure: Figure;
+  repo?: string;
+  report?: string;
 };
 
+// Order here is the order on the page. Numbers come from the result files in each repo.
 export const projects: Project[] = [
   {
-    slug: "heart-disease-prediction",
-    name: "Heart Disease Prediction System",
-    blurb:
-      "End-to-end ML pipeline predicting heart-disease risk from clinical data, with leakage-safe preprocessing, a multi-model bake-off, and MLflow experiment tracking.",
-    stack: ["Python", "scikit-learn", "XGBoost", "TensorFlow", "MLflow", "pandas"],
-    highlights: [
-      "Leakage-safe ColumnTransformer pipeline fit inside each CV fold",
-      "Logistic Regression, Random Forest, XGBoost & a Keras NN compared with 5-fold stratified CV",
-      "Every run tracked in MLflow; best model auto-selected by CV AUC-ROC",
-      "Data-quality gate (missing values, duplicates, class balance) before training",
+    id: "codeforge",
+    name: "CodeForge",
+    summary:
+      "An AI agent that writes code. You describe a task in the browser, and it writes the files, runs them and fixes its own errors until the code works.",
+    figure: {
+      kind: "run",
+      title: "What a run looks like (illustration)",
+      task: "Write a script that totals sales.csv by month",
+      lines: [
+        { did: "Writes totals.py", result: "Saved" },
+        { did: "Runs python totals.py", result: "Error: wrong date format", state: "bad" },
+        { did: "Edits totals.py", result: "Saved" },
+        { did: "Runs python totals.py", result: "Works", state: "good" },
+      ],
+    },
+    points: [
+      "I wrote the agent loop myself, without an agent framework.",
+      "Every command is checked first. Dangerous commands and paths outside the workspace are blocked.",
+      "Each step shows up live in the browser.",
     ],
-    repo: "https://github.com/Saighanta264/heart-disease-prediction",
-    metric: "0.91 CV AUC-ROC",
+    tools: "Python, FastAPI, JavaScript, Docker, Fly.io",
   },
   {
-    slug: "sentiment-analysis-engine",
-    name: "Sentiment Analysis & Text Classification Engine",
-    blurb:
-      "Fine-tuned a BERT transformer for multi-class sentiment and served it as a production REST API with logging and latency monitoring.",
-    stack: ["Python", "PyTorch", "Hugging Face", "BERT", "Flask", "NLP"],
-    highlights: [
-      "Fine-tuned DistilBERT/BERT with the Hugging Face Trainer",
-      "Tokenization with attention masks and dynamic padding",
-      "Macro precision / recall / F1 evaluation on a held-out test split",
-      "Flask API with /predict, /predict/batch, request logging & latency tracking",
+    id: "goblin",
+    name: "GOBLIN",
+    summary:
+      "An AI agent for personal finance. It reads your accounts and suggests actions, but it can’t do anything until fixed safety rules approve it.",
+    figure: {
+      kind: "steps",
+      title: "How an action gets approved",
+      steps: [
+        { name: "Suggest", text: "The agent proposes an action" },
+        { name: "Check level", text: "Is it allowed to suggest this?" },
+        { name: "Check rules", text: "Is it safe to carry out?" },
+        { name: "Act or refuse", text: "The result is logged" },
+      ],
+    },
+    points: [
+      "The final check is ordinary code, so the AI can’t talk its way past it.",
+      "Tests cover 100% of the branches in that safety code.",
+      "Eight analysis engines study the accounts, which connect through Plaid.",
     ],
-    repo: "https://github.com/Saighanta264/sentiment-analysis-engine",
-    metric: "Real-time inference API",
+    tools: "Python, FastAPI, PostgreSQL, Celery, Redis, Plaid, Docker",
   },
   {
-    slug: "image-classification-cnn",
+    id: "rag",
+    name: "Multi-Agent RAG",
+    summary:
+      "Three AI agents that answer questions from a set of documents. One plans the search, one finds the answer, and one reviews it.",
+    figure: {
+      kind: "steps",
+      title: "How a question gets answered",
+      steps: [
+        { name: "Planner", text: "Splits the question into searches" },
+        { name: "Retriever", text: "Finds passages and drafts an answer" },
+        { name: "Critic", text: "Approves it or sends it back" },
+      ],
+      loop: "If the critic says no, the planner tries again, up to a set limit.",
+    },
+    points: [
+      "The best search setup found the right document for all 12 test questions.",
+      "My first critic was too strict and made answers worse. I measured that, fixed it and wrote it up.",
+      "It has 30 tests and runs without an API key.",
+    ],
+    tools: "Python, LangGraph, LangChain, FAISS, Anthropic and OpenAI APIs",
+    repo: `${gh}/multi-agent-rag`,
+    report: `${gh}/multi-agent-rag/blob/main/docs/REPORT.md`,
+  },
+  {
+    id: "decoding",
+    name: "Speculative Decoding",
+    summary:
+      "A way to make language models write faster. A small model guesses the next few words and a large model checks them all at once.",
+    figure: {
+      kind: "bars",
+      title: "Speed compared with normal generation",
+      max: 1.6,
+      mark: { value: 1, label: "Normal speed" },
+      bars: [
+        { label: "Code", value: 1.542, text: "1.54×", good: true },
+        { label: "Facts", value: 1.452, text: "1.45×", good: true },
+        { label: "Word problems", value: 1.293, text: "1.29×", good: true },
+        { label: "Letters", value: 1.138, text: "1.14×", good: true },
+        { label: "Stories", value: 0.877, text: "0.88×" },
+      ],
+      note: "One prompt of each type, GPT-2 Medium on a CPU.",
+    },
+    points: [
+      "It ran at 1.26× normal speed on average, with exactly the same output.",
+      "It helps most on predictable text. On stories it was slower, because most guesses were wrong.",
+      "I wrote the method from scratch in PyTorch.",
+    ],
+    tools: "Python, PyTorch, Hugging Face",
+    repo: `${gh}/speculative-decoding-study`,
+    report: `${gh}/speculative-decoding-study/blob/main/docs/REPORT.md`,
+  },
+  {
+    id: "bert",
+    name: "News Classifier",
+    summary: "A BERT model I trained to sort news articles into four topics, ready to run as an API.",
+    figure: {
+      kind: "bars",
+      title: "Articles sorted correctly, by topic",
+      max: 100,
+      bars: [
+        { label: "Sports", value: 97.2, text: "97%", good: true },
+        { label: "World", value: 89.2, text: "89%", good: true },
+        { label: "Sci/Tech", value: 87.3, text: "87%", good: true },
+        { label: "Business", value: 86.2, text: "86%", good: true },
+      ],
+      note: "1,900 test articles per topic.",
+    },
+    points: [
+      "It’s 90% accurate on 7,600 articles it had never seen.",
+      "Its most common mistake is mixing up Business and Sci/Tech.",
+      "The Docker image includes the trained model, so it runs right away.",
+    ],
+    tools: "Python, PyTorch, Hugging Face, FastAPI, Docker",
+    repo: `${gh}/bert-text-classification`,
+    report: `${gh}/bert-text-classification/blob/main/docs/REPORT.md`,
+  },
+  {
+    id: "gradients",
+    name: "Reinforcement Learning Study",
+    summary: "I wrote four versions of a learning algorithm to see which one learns to balance a pole soonest.",
+    figure: {
+      kind: "bars",
+      title: "Practice rounds needed to solve CartPole (fewer is better)",
+      max: 1900,
+      bars: [
+        { label: "Learned baseline", value: 1267, text: "1,267", good: true },
+        { label: "Normalized", value: 1360, text: "1,360" },
+        { label: "Basic version", value: 1717, text: "1,717" },
+      ],
+      note: "Average of three runs each. The fourth, Actor-Critic, solved it in only one of three runs.",
+    },
+    points: [
+      "The best version needed 26% fewer rounds than the basic one.",
+      "On a harder task, Actor-Critic was the most consistent across runs.",
+      "It has 21 tests, and the same seed always gives the same result.",
+    ],
+    tools: "Python, PyTorch, Gymnasium",
+    repo: `${gh}/rl-policy-gradients`,
+    report: `${gh}/rl-policy-gradients/blob/main/docs/REPORT.md`,
+  },
+];
+
+export const earlierProjects: { name: string; note: string; repo: string }[] = [
+  {
     name: "Image Classification with CNNs",
-    blurb:
-      "Benchmarked a from-scratch CNN against transfer learning (ResNet-50 / VGG16) for multiclass image classification, with an OpenCV augmentation pipeline.",
-    stack: ["Python", "PyTorch", "torchvision", "OpenCV", "NumPy"],
-    highlights: [
-      "Transfer learning with frozen ImageNet backbones + a fresh classifier head",
-      "Data augmentation (crop, flip, rotation) to curb overfitting",
-      "Head-to-head accuracy, F1 & training-time comparison",
-      "Transfer learning delivered a +0.22 accuracy gain over the custom CNN",
-    ],
-    repo: "https://github.com/Saighanta264/image-classification-cnn",
-    metric: "+22% accuracy via transfer learning",
+    note: "A pretrained ResNet-50 reached 66% accuracy against 44% for my own small network, on 2,000 images.",
+    repo: `${gh}/image-classification-cnn`,
+  },
+  {
+    name: "Heart Disease Prediction",
+    note: "Compares four models on clinical data, with every run tracked in MLflow.",
+    repo: `${gh}/heart-disease-prediction`,
+  },
+  {
+    name: "Sentiment Analysis Engine",
+    note: "A fine-tuned DistilBERT model behind a Flask API.",
+    repo: `${gh}/sentiment-analysis-engine`,
   },
 ];
 
 export const skills: { group: string; items: string[] }[] = [
   {
-    group: "Languages",
-    items: ["Python", "SQL", "JavaScript (ES6+)", "C", "HTML5", "CSS3", "Bash"],
+    group: "LLMs & Agents",
+    items: ["Tool use", "Agent loops", "Guardrails", "LangGraph", "LangChain", "RAG", "FAISS", "Prompt engineering", "Anthropic API", "OpenAI API"],
   },
   {
     group: "Machine Learning",
-    items: [
-      "Supervised & Unsupervised Learning",
-      "Reinforcement Learning",
-      "Ensemble Methods",
-      "Feature Engineering",
-      "Hyperparameter Tuning",
-      "AutoML",
-    ],
+    items: ["PyTorch", "Hugging Face", "Transformers", "BERT fine-tuning", "Speculative decoding", "Reinforcement learning", "scikit-learn", "XGBoost", "TensorFlow / Keras", "OpenCV"],
   },
   {
-    group: "Deep Learning",
-    items: ["CNNs", "RNNs / LSTMs", "Transformers", "Attention", "GANs", "Autoencoders", "BERT", "GPT fine-tuning"],
+    group: "Backend & Data",
+    items: ["FastAPI", "Flask", "PostgreSQL", "SQL", "Redis", "Celery", "Alembic", "Server-Sent Events", "pandas", "NumPy"],
   },
   {
-    group: "NLP & Generative AI",
-    items: [
-      "Text Classification",
-      "NER",
-      "Sentiment Analysis",
-      "Word Embeddings",
-      "Prompt Engineering",
-      "LLM APIs (OpenAI, Hugging Face)",
-    ],
-  },
-  {
-    group: "Frameworks & Libraries",
-    items: ["TensorFlow", "PyTorch", "Keras", "Scikit-learn", "XGBoost", "LightGBM", "Hugging Face", "OpenCV"],
-  },
-  {
-    group: "Data Engineering",
-    items: ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Plotly", "EDA", "MySQL", "PostgreSQL", "ETL"],
-  },
-  {
-    group: "MLOps & Deployment",
-    items: ["MLflow", "Flask / FastAPI", "Docker", "Model Registry", "Drift Monitoring", "CI/CD"],
-  },
-  {
-    group: "Cloud & DevOps",
-    items: ["AWS (S3, SageMaker)", "GCP (Vertex AI)", "Azure ML", "IBM Cloud", "Git & GitHub"],
+    group: "Languages & Tooling",
+    items: ["Python", "TypeScript / JavaScript", "Bash", "C", "Docker", "Fly.io", "GitHub Actions", "MLflow", "pytest", "Git"],
   },
 ];
 
 export const certifications = [
-  "Microsoft Certified: AI for Beginners — Microsoft",
-  "Advanced Python — freeCodeCamp",
-  "Machine Learning Specialization — Coursera / Stanford Online (DeepLearning.AI)",
+  "Machine Learning Specialization, DeepLearning.AI & Stanford Online (Coursera)",
+  "AI for Beginners, Microsoft",
+  "Advanced Python, freeCodeCamp",
 ];
